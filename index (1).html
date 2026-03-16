@@ -3,203 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KBA - Bilinç Pusulası</title>
+    <title>Süleyman KBA - Birleşik Mizan</title>
     <style>
-        :root { 
-            --primary-green: #2d5a27; 
-            --soft-green: #e9f5e8; 
-            --accent-green: #4caf50; 
-            --pure-white: #ffffff;
-        }
-        body { 
-            font-family: 'Segoe UI', Tahoma, sans-serif; 
-            background-color: #f0f4f1; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-        }
-        .app-card { 
-            background: var(--pure-white); 
-            width: 90%; 
-            max-width: 400px; 
-            border-radius: 30px; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08); 
-            border: 1px solid var(--soft-green);
-            overflow: hidden; 
-            text-align: center;
-            padding-bottom: 20px;
-        }
-        .header { 
-            background: var(--primary-green); 
-            color: var(--pure-white); 
-            padding: 40px 20px; 
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            margin-bottom: 20px;
-        }
-        .logo { font-size: 32px; font-weight: 800; letter-spacing: 4px; margin: 0; }
-        .sub-logo { font-size: 11px; letter-spacing: 2px; opacity: 0.9; }
-        
-        .content { padding: 0 30px; }
-        .welcome-msg { font-size: 20px; color: var(--primary-green); margin-bottom: 20px; font-weight: 600; }
-        
-        input { 
-            width: 100%; 
-            padding: 15px; 
-            border: 2px solid var(--soft-green); 
-            border-radius: 15px; 
-            margin-bottom: 20px; 
-            outline: none; 
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-        
-        .btn-main { 
-            background: var(--primary-green); 
-            color: white; 
-            border: none; 
-            padding: 16px; 
-            border-radius: 15px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            width: 100%; 
-            font-size: 16px; 
-            transition: 0.3s;
-        }
-        .btn-main:hover { background: var(--accent-green); }
-        
-        .result-area { 
-            margin-top: 20px; 
-            padding: 20px; 
-            border-radius: 20px; 
-            display: none; 
-            text-align: left; 
-            font-size: 15px;
-            border-left: 5px solid;
-        }
-
-        .bye-btn { margin-top: 20px; background: none; border: none; color: #999; cursor: pointer; text-decoration: underline; font-size: 14px; }
-        .footer { margin-top: 20px; font-size: 12px; color: #aaa; }
+        :root { --olur: #27ae60; --sikinti: #f39c12; --olmaz: #e74c3c; --bg: #0f172a; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #e2e8f0; padding: 10px; margin: 0; }
+        .main-container { max-width: 500px; margin: auto; background: #1e293b; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .input-section { background: #334155; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #475569; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
+        button { background: #ef4444; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .result-card { background: #0f172a; padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 8px solid #475569; position: relative; }
+        .card-OLUR { border-left-color: var(--olur); }
+        .card-SIKINTI { border-left-color: var(--sikinti); }
+        .card-OLMAZ { border-left-color: var(--olmaz); }
+        .terkip-box { background: #1e293b; padding: 10px; border-radius: 8px; margin-top: 10px; border: 1px dashed #475569; }
+        .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; margin-bottom: 5px; }
+        .bg-OLUR { background: var(--olur); }
+        .bg-SIKINTI { background: var(--sikinti); }
+        .bg-OLMAZ { background: var(--olmaz); }
+        .arabi-gun { position: absolute; top: 10px; right: 15px; font-weight: bold; color: #475569; }
     </style>
 </head>
 <body>
 
-<div class="app-card">
-    <div class="header">
-        <div class="logo">KBA</div>
-        <div class="sub-logo">KENDİLİK BİLİNCİ AKADEMİSİ</div>
+<div class="main-container">
+    <h2 style="text-align:center; color:#ef4444; margin-bottom:5px;">SÜLEYMAN MİZANI</h2>
+    <p style="text-align:center; font-size:0.8em; color:#94a3b8; margin-bottom:15px;">Evre ve Esma Terkibi Birleşik Panel</p>
+    
+    <div class="input-section">
+        Doğum Tarihi: <input type="date" id="tarih" value="1971-10-10">
+        İsim Ebced Değeri: <input type="number" id="ebced" value="0" placeholder="Ebced giriniz">
+        Burç/Ev Başlangıcı: 
+        <select id="baslangic">
+            <option value="6">Terazi (Venüs Başlangıç)</option>
+            <option value="0">Koç (Mars Başlangıç)</option>
+            <option value="1">Boğa (Venüs Başlangıç)</option>
+            <option value="2">İkizler (Merkür Başlangıç)</option>
+            <option value="3">Yengeç (Ay Başlangıç)</option>
+            <option value="4">Aslan (Güneş Başlangıç)</option>
+            <option value="5">Başak (Merkür Başlangıç)</option>
+            <option value="7">Akrep (Mars Başlangıç)</option>
+            <option value="8">Yay (Jüpiter Başlangıç)</option>
+            <option value="9">Oğlak (Satürn Başlangıç)</option>
+            <option value="10">Kova (Satürn Başlangıç)</option>
+            <option value="11">Balık (Jüpiter Başlangıç)</option>
+        </select>
+        <button onclick="mizaniCalistir()">HESAPLA VE BİRLEŞTİR</button>
     </div>
 
-    <div class="content">
-        <div id="welcomeZone">
-            <div class="welcome-msg">Hoş Geldiniz</div>
-            <input type="text" id="nameInput" placeholder="İsminizi yazın...">
-            <button class="btn-main" onclick="girisYap()">SİSTEMİ BAŞLAT</button>
-        </div>
-
-        <div id="actionZone" style="display:none;">
-            <div class="welcome-msg" id="personalGreeting"></div>
-            <button class="btn-main" onclick="pusulayiCalistir()">VAKTİMİ DENETLE</button>
-            <div id="resultBox" class="result-area"></div>
-            <button class="bye-btn" onclick="cikisYap()">Sistemden Çıkış</button>
-        </div>
-    </div>
-
-    <div class="footer">
-        <strong>Kendilik Bilinci Akademisi</strong><br>
-        © 2026 KBA - TÜM HAKLARI MAHFUZDUR
-    </div>
+    <div id="sonucAlani"></div>
 </div>
 
 <script>
-    // İSİM VERİTABANI (Selman eklendi)
-    let isimDB = { 
-        "süleyman": 191, 
-        "emine": 106, 
-        "derya": 215,
-        "selman": 181  // Selman ebced değeri eklendi
-    };
-    
-    const gezegenler = [
-        { ad: "Güneş", ebced: 400, marifet: "Yetim hakkını korumalısın." },
-        { ad: "Kamer", ebced: 441, marifet: "Tevazulu yaklaşıp yumuşak konuşmalısın." },
-        { ad: "Merih", ebced: 131, marifet: "Dosdoğru olmak adına hareket etmelisin." },
-        { ad: "Utarid", ebced: 566, marifet: "İnsanların hakkını korumalısın." },
-        { ad: "Müşteri", ebced: 444, marifet: "Olaylar hakkında ince fikirli olmalısın." },
-        { ad: "Zühre", ebced: 566, marifet: "Emanete riayet etmeli ve ihanet etmemelisin." },
-        { ad: "Zühal", ebced: 496, marifet: "İşin sonunu düşünerek hareket etmelisin." }
-    ];
+    const gezegenler = ["Mars", "Venüs", "Merkür", "Ay", "Güneş", "Merkür", "Venüs", "Mars", "Jüpiter", "Satürn", "Satürn", "Jüpiter"];
 
-    const zaaflar = {
-        1: "Olaylara düz mantıkla bakıyorsun, duygusallığa yenilme.",
-        2: "Şu an menfaatçi bir bakış açısındasın.",
-        3: "Kayıp korkusuyla (hırsızlık zannı) bakıyorsun.",
-        4: "Duygusal bir hayır beklentisindesin, dikkat et.",
-        5: "Şer/Olumsuz bir beklentiyle kendini kısıtlıyorsun.",
-        6: "Elalem ne der zannıyla hareket ediyorsun.",
-        7: "Tek taraflı bir muhabbet beklentisi içindesin."
-    };
+    function mizaniCalistir() {
+        const d = document.getElementById('tarih').value;
+        const ebced = parseInt(document.getElementById('ebced').value) || 0;
+        const bas = parseInt(document.getElementById('baslangic').value);
+        const cikti = document.getElementById('sonucAlani');
+        cikti.innerHTML = "";
+        let refTarih = new Date(d);
 
-    let aktifKullanici = "";
+        for (let i = 0; i < 12; i++) {
+            let evTarihi = new Date(refTarih);
+            evTarihi.setMonth(refTarih.getMonth() + i);
+            if (evTarihi.getDate() !== refTarih.getDate()) evTarihi.setDate(0);
 
-    function girisYap() {
-        let name = document.getElementById('nameInput').value.trim().toLowerCase();
-        if(!name) { alert("Lütfen bir isim girin."); return; }
-        
-        aktifKullanici = name;
-        
-        // Eğer isim listede yoksa ebced sor
-        if(!isimDB[name]) {
-            let userEbced = prompt(name + " ismi sistemde kayıtlı değil. Lütfen ebced değerini sayı olarak giriniz:");
-            if(userEbced && !isNaN(userEbced)) {
-                isimDB[name] = parseInt(userEbced);
-            } else {
-                alert("Geçersiz ebced değeri.");
-                return;
+            const hGun = parseInt(new Intl.DateTimeFormat('tr-u-ca-islamic-umalqura-nu-latn', {day:'numeric'}).format(evTarihi));
+            const gz = gezegenler[(bas + i) % 12];
+            let evre = "";
+
+            // --- EVRE MANTIKLARI (Senin Kuralların) ---
+            if (gz === "Venüs" || gz === "Jüpiter" || gz === "Güneş") {
+                evre = hGun <= 10 ? "OLUR" : (hGun <= 20 ? "SIKINTI" : "OLMAZ");
+            } else if (gz === "Ay" || gz === "Mars") {
+                evre = hGun <= 10 ? "OLUR" : (hGun <= 20 ? "OLMAZ" : "SIKINTI");
+            } else if (gz === "Merkür") {
+                evre = hGun <= 10 ? "OLMAZ" : (hGun <= 20 ? "SIKINTI" : "OLUR");
+            } else if (gz === "Satürn") {
+                evre = hGun <= 15 ? "OLUR" : "OLMAZ";
             }
+
+            // --- ESMA TERKİBİ MANTIGI (Sayısal Birleşim) ---
+            const terkipKodu = ebced + (i + 1);
+
+            cikti.innerHTML += `
+                <div class="result-card card-${evre}">
+                    <div class="arabi-gun">A:${hGun}</div>
+                    <div class="tag bg-${evre}">${evre}</div>
+                    <div style="font-weight:bold; font-size:1.1em; color:#f8fafc;">${i+1}. EV (${gz})</div>
+                    <div class="terkip-box">
+                        <span style="color:#94a3b8; font-size:0.9em;">Terkip Sayısal Kodu:</span><br>
+                        <span style="font-size:1.2em; color:#fbbf24; font-weight:bold;">${terkipKodu}</span>
+                    </div>
+                </div>`;
         }
-
-        document.getElementById('welcomeZone').style.display = 'none';
-        document.getElementById('actionZone').style.display = 'block';
-        document.getElementById('personalGreeting').innerText = "Hoş Geldin, " + name.charAt(0).toUpperCase() + name.slice(1);
-    }
-
-    function pusulayiCalistir() {
-        let simdi = new Date();
-        // Gezegen saatini daha dinamik hesapla
-        let gezegenIndex = (simdi.getDay() + simdi.getHours()) % 7;
-        let gezegen = gezegenler[gezegenIndex];
-        
-        // Evre: Saniyeye göre (Çift=Olur, Tek=Sıkıntılı)
-        let evre = (simdi.getSeconds() % 2 === 0) ? "Olur" : "Sıkıntılı";
-        
-        let kisiEbced = isimDB[aktifKullanici];
-        let mod7 = (kisiEbced + gezegen.ebced) % 7;
-        if(mod7 === 0) mod7 = 7;
-
-        let res = document.getElementById('resultBox');
-        res.style.display = 'block';
-        
-        if(evre === "Olur") {
-            res.style.background = "#e8f5e9";
-            res.style.borderColor = "#4caf50";
-            res.innerHTML = "<b style='color:#2d5a27'>Vaktin Marifeti:</b><br>" + gezegen.marifet;
-        } else {
-            res.style.background = "#fff9c4";
-            res.style.borderColor = "#fbc02d";
-            res.innerHTML = "<b style='color:#bc9500'>Nefsi Zaaf (Uyarı):</b><br>" + zaaflar[mod7] + 
-                            "<br><br><b style='color:#2d5a27'>Çözüm:</b> " + gezegen.marifet;
-        }
-    }
-
-    function cikisYap() {
-        let nameCap = aktifKullanici.charAt(0).toUpperCase() + aktifKullanici.slice(1);
-        alert("Güle güle, iyi günler " + nameCap);
-        location.reload();
     }
 </script>
 </body>
 </html>
-
