@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBA - Bilinç Pusulası</title>
+    <style>
+        :root { 
+            --primary-green: #2d5a27; 
+            --soft-green: #e9f5e8; 
+            --accent-green: #4caf50; 
+            --pure-white: #ffffff;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background-color: #f0f4f1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .app-card { 
+            background: var(--pure-white); 
+            width: 90%; 
+            max-width: 400px; 
+            border-radius: 30px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08); 
+            border: 1px solid var(--soft-green);
+            overflow: hidden; 
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .header { 
+            background: var(--primary-green); 
+            color: var(--pure-white); 
+            padding: 40px 20px; 
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 20px;
+        }
+        .logo { font-size: 32px; font-weight: 800; letter-spacing: 4px; margin: 0; }
+        .sub-logo { font-size: 11px; letter-spacing: 2px; opacity: 0.9; }
+        
+        .content { padding: 0 30px; }
+        .welcome-msg { font-size: 20px; color: var(--primary-green); margin-bottom: 20px; font-weight: 600; }
+        
+        input { 
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid var(--soft-green); 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            outline: none; 
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        
+        .btn-main { 
+            background: var(--primary-green); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            width: 100%; 
+            font-size: 16px; 
+            transition: 0.3s;
+        }
+        .btn-main:hover { background: var(--accent-green); }
+        
+        .result-area { 
+            margin-top: 20px; 
+            padding: 20px; 
+            border-radius: 20px; 
+            display: none; 
+            text-align: left; 
+            font-size: 15px;
+            border-left: 5px solid;
+        }
+
+        .bye-btn { margin-top: 20px; background: none; border: none; color: #999; cursor: pointer; text-decoration: underline; font-size: 14px; }
+        .footer { margin-top: 20px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <div class="header">
+        <div class="logo">KBA</div>
+        <div class="sub-logo">KENDİLİK BİLİNCİ AKADEMİSİ</div>
+    </div>
+
+    <div class="content">
+        <div id="welcomeZone">
+            <div class="welcome-msg">Hoş Geldiniz</div>
+            <input type="text" id="nameInput" placeholder="İsminizi yazın...">
+            <button class="btn-main" onclick="girisYap()">SİSTEMİ BAŞLAT</button>
+        </div>
+
+        <div id="actionZone" style="display:none;">
+            <div class="welcome-msg" id="personalGreeting"></div>
+            <button class="btn-main" onclick="pusulayiCalistir()">VAKTİMİ DENETLE</button>
+            <div id="resultBox" class="result-area"></div>
+            <button class="bye-btn" onclick="cikisYap()">Sistemden Çıkış</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Kendilik Bilinci Akademisi</strong><br>
+        © 2026 KBA - TÜM HAKLARI MAHFUZDUR
+    </div>
+</div>
+
+<script>
+    // İSİM VERİTABANI (Selman eklendi)
+    let isimDB = { 
+        "süleyman": 191, 
+        "emine": 106, 
+        "derya": 215,
+        "selman": 181  // Selman ebced değeri eklendi
+    };
+    
+    const gezegenler = [
+        { ad: "Güneş", ebced: 400, marifet: "Yetim hakkını korumalısın." },
+        { ad: "Kamer", ebced: 441, marifet: "Tevazulu yaklaşıp yumuşak konuşmalısın." },
+        { ad: "Merih", ebced: 131, marifet: "Dosdoğru olmak adına hareket etmelisin." },
+        { ad: "Utarid", ebced: 566, marifet: "İnsanların hakkını korumalısın." },
+        { ad: "Müşteri", ebced: 444, marifet: "Olaylar hakkında ince fikirli olmalısın." },
+        { ad: "Zühre", ebced: 566, marifet: "Emanete riayet etmeli ve ihanet etmemelisin." },
+        { ad: "Zühal", ebced: 496, marifet: "İşin sonunu düşünerek hareket etmelisin." }
+    ];
+
+    const zaaflar = {
+        1: "Olaylara düz mantıkla bakıyorsun, duygusallığa yenilme.",
+        2: "Şu an menfaatçi bir bakış açısındasın.",
+        3: "Kayıp korkusuyla (hırsızlık zannı) bakıyorsun.",
+        4: "Duygusal bir hayır beklentisindesin, dikkat et.",
+        5: "Şer/Olumsuz bir beklentiyle kendini kısıtlıyorsun.",
+        6: "Elalem ne der zannıyla hareket ediyorsun.",
+        7: "Tek taraflı bir muhabbet beklentisi içindesin."
+    };
+
+    let aktifKullanici = "";
+
+    function girisYap() {
+        let name = document.getElementById('nameInput').value.trim().toLowerCase();
+        if(!name) { alert("Lütfen bir isim girin."); return; }
+        
+        aktifKullanici = name;
+        
+        // Eğer isim listede yoksa ebced sor
+        if(!isimDB[name]) {
+            let userEbced = prompt(name + " ismi sistemde kayıtlı değil. Lütfen ebced değerini sayı olarak giriniz:");
+            if(userEbced && !isNaN(userEbced)) {
+                isimDB[name] = parseInt(userEbced);
+            } else {
+                alert("Geçersiz ebced değeri.");
+                return;
+            }
+        }
+
+        document.getElementById('welcomeZone').style.display = 'none';
+        document.getElementById('actionZone').style.display = 'block';
+        document.getElementById('personalGreeting').innerText = "Hoş Geldin, " + name.charAt(0).toUpperCase() + name.slice(1);
+    }
+
+    function pusulayiCalistir() {
+        let simdi = new Date();
+        // Gezegen saatini daha dinamik hesapla
+        let gezegenIndex = (simdi.getDay() + simdi.getHours()) % 7;
+        let gezegen = gezegenler[gezegenIndex];
+        
+        // Evre: Saniyeye göre (Çift=Olur, Tek=Sıkıntılı)
+        let evre = (simdi.getSeconds() % 2 === 0) ? "Olur" : "Sıkıntılı";
+        
+        let kisiEbced = isimDB[aktifKullanici];
+        let mod7 = (kisiEbced + gezegen.ebced) % 7;
+        if(mod7 === 0) mod7 = 7;
+
+        let res = document.getElementById('resultBox');
+        res.style.display = 'block';
+        
+        if(evre === "Olur") {
+            res.style.background = "#e8f5e9";
+            res.style.borderColor = "#4caf50";
+            res.innerHTML = "<b style='color:#2d5a27'>Vaktin Marifeti:</b><br>" + gezegen.marifet;
+        } else {
+            res.style.background = "#fff9c4";
+            res.style.borderColor = "#fbc02d";
+            res.innerHTML = "<b style='color:#bc9500'>Nefsi Zaaf (Uyarı):</b><br>" + zaaflar[mod7] + 
+                            "<br><br><b style='color:#2d5a27'>Çözüm:</b> " + gezegen.marifet;
+        }
+    }
+
+    function cikisYap() {
+        let nameCap = aktifKullanici.charAt(0).toUpperCase() + aktifKullanici.slice(1);
+        alert("Güle güle, iyi günler " + nameCap);
+        location.reload();
+    }
+</script>
+</body>
+</html>
+
